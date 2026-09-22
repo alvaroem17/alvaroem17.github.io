@@ -1,0 +1,287 @@
+---
+import { site } from '../../config/site'
+import SocialLinks from '../ui/SocialLinks.vue'
+---
+
+<section id="hero" class="hero">
+  <div class="hero-sonar" aria-hidden="true">
+    <span class="hero-sonar-ring"></span>
+    <span class="hero-sonar-ring"></span>
+    <span class="hero-sonar-ring"></span>
+  </div>
+  <div class="hero-moon" aria-hidden="true">
+    <span class="hero-moon-disc"></span>
+    <span class="hero-moon-crater"></span>
+  </div>
+
+  <div class="hero-shard hero-shard-a" aria-hidden="true"></div>
+  <div class="hero-shard hero-shard-b" aria-hidden="true"></div>
+  <div class="hero-shard hero-shard-c" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-greeting mono">[ {site.location || 'Hola'} — soy ]</p>
+    <h1 class="hero-name">
+      <span class="hero-line">{site.title}</span>
+    </h1>
+    <div class="hero-tagline-row">
+      <span class="hero-caret" aria-hidden="true"></span>
+      <p class="hero-tagline">Desarrollador web & diseñador.</p>
+    </div>
+    <SocialLinks client:load />
+    <div class="hero-cta">
+      <a class="btn corner-frame" href="#portfolio">Ver trabajo</a>
+      <a class="btn btn-ghost corner-frame" href="#contact">Contacto</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 4.2rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl) var(--space-md);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(73, 211, 242, 0.1), transparent 55%),
+      linear-gradient(180deg, transparent, var(--color-deep) 92%);
+  }
+
+  .hero-sonar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-sonar-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(73, 211, 242, 0.18);
+    border-radius: 50%;
+    animation: sonarPulse 6s ease-out infinite;
+  }
+
+  .hero-sonar-ring:nth-child(2) {
+    animation-delay: 2s;
+  }
+
+  .hero-sonar-ring:nth-child(3) {
+    animation-delay: 4s;
+  }
+
+  .hero-moon {
+    position: absolute;
+    top: 10%;
+    left: 6%;
+    width: 84px;
+    height: 84px;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .hero-moon-disc {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f4fbff, #cfe8f5 55%, #a9cfe8);
+    box-shadow: 0 0 40px rgba(184, 236, 255, 0.55), inset -14px -10px 24px rgba(90, 130, 170, 0.35);
+  }
+
+  .hero-moon-crater {
+    position: absolute;
+    top: 52%;
+    left: 22%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(90, 130, 170, 0.3);
+    box-shadow: inset 2px 2px 4px rgba(60, 90, 120, 0.4);
+  }
+
+  .hero-moon-crater::after {
+    content: '';
+    position: absolute;
+    top: 130%;
+    left: 300%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(90, 130, 170, 0.25);
+  }
+
+  .hero-shard {
+    position: absolute;
+    background: linear-gradient(120deg, var(--color-glass), rgba(184, 236, 255, 0.08));
+    border: 1px solid var(--color-border-hi);
+    clip-path: var(--clip-corner);
+    pointer-events: none;
+    animation: floatDrift 8s ease-in-out infinite;
+  }
+
+  .hero-shard-a {
+    top: 18%;
+    right: 9%;
+    width: 110px;
+    height: 70px;
+    transform: rotate(-8deg);
+  }
+
+  .hero-shard-b {
+    bottom: 16%;
+    left: 12%;
+    width: 70px;
+    height: 110px;
+    transform: rotate(10deg);
+    animation-delay: -3s;
+    border-color: var(--color-sees);
+    opacity: 0.5;
+  }
+
+  .hero-shard-c {
+    top: 26%;
+    left: 22%;
+    width: 46px;
+    height: 34px;
+    transform: rotate(24deg);
+    animation-delay: -5s;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 760px;
+  }
+
+  .hero-greeting {
+    color: var(--color-cyan);
+    margin: 0 0 var(--space-md);
+  }
+
+  .hero-name {
+    line-height: 1.04;
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-line {
+    display: inline-block;
+    font-family: var(--font-logo);
+    font-size: clamp(2rem, 7.2vw, 4.6rem);
+    letter-spacing: 0.02em;
+    color: var(--color-ice);
+    text-shadow: 0 0 30px rgba(73, 211, 242, 0.25);
+    background-image: linear-gradient(
+      100deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 60%
+    );
+    background-size: 200% 100%;
+    background-position: 200% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .hero-name:hover .hero-line {
+    animation: shimmerSweep 1.6s ease;
+  }
+
+  .hero-tagline-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin: 0 auto var(--space-lg);
+    max-width: 480px;
+  }
+
+  .hero-caret {
+    width: 9px;
+    height: 9px;
+    background: var(--color-cyan);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .hero-tagline {
+    color: var(--color-ink-dim);
+    font-size: 1.1rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  .hero :global(.social-links) {
+    justify-content: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-xl);
+    background: linear-gradient(120deg, var(--color-cyan), var(--color-ice));
+    color: var(--color-deep);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    clip-path: var(--clip-corner);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-3px) skewX(-3deg);
+    box-shadow: 0 8px 24px var(--color-cyan-dim);
+  }
+
+  .btn-ghost {
+    background: rgba(7, 11, 19, 0.4);
+    color: var(--color-ice);
+    clip-path: var(--clip-corner);
+    outline: 1px solid var(--color-border-hi);
+    outline-offset: -1px;
+    backdrop-filter: blur(4px);
+  }
+
+  .btn-ghost:hover {
+    background: linear-gradient(120deg, var(--color-sees-dim), var(--color-glass));
+    outline-color: var(--color-sees);
+    box-shadow: 0 8px 24px var(--color-sees-dim);
+  }
+
+  @media (max-width: 640px) {
+    .hero-moon,
+    .hero-shard {
+      display: none;
+    }
+
+    .hero-sonar {
+      width: 320px;
+      height: 320px;
+    }
+
+    .hero :global(.social-links) {
+      margin-bottom: var(--space-lg);
+    }
+  }
+</style>

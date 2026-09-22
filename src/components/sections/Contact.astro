@@ -1,0 +1,150 @@
+---
+import { site } from '../../config/site'
+import SectionTitle from '../ui/SectionTitle.astro'
+---
+
+<section id="contact">
+  <SectionTitle eyebrow="Contact // 06" title="Contacto" />
+  <div class="contact-wrap reveal">
+    <div class="contact-content clip">
+      <span class="panel-glass" aria-hidden="true"></span>
+      <div class="contact-info">
+        <p class="mono contact-label">EMAIL</p>
+        <p class="contact-value">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        {site.location && (
+          <>
+            <p class="mono contact-label">UBICACIÓN</p>
+            <p class="contact-value">{site.location}</p>
+          </>
+        )}
+      </div>
+      <form class="contact-form" action="#" method="post">
+        <div class="field">
+          <label class="mono" for="name">Nombre</label>
+          <input class="clip-notch" id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label class="mono" for="email">Email</label>
+          <input class="clip-notch" id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label class="mono" for="message">Mensaje</label>
+          <textarea class="clip-notch" id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="btn clip-notch" type="submit">Enviar ▸</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--space-lg) var(--space-md);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .contact-wrap {
+    max-width: 940px;
+    margin: 0 auto;
+  }
+
+  .contact-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    background: linear-gradient(160deg, rgba(73, 211, 242, 0.06), transparent 40%), var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel-glass {
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 50%;
+    height: 140%;
+    background: linear-gradient(110deg, transparent, var(--color-glass), transparent);
+    transform: rotate(10deg);
+    pointer-events: none;
+  }
+
+  .contact-info,
+  .contact-form {
+    position: relative;
+  }
+
+  .contact-label {
+    color: var(--color-cyan);
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-value {
+    color: var(--color-ink-dim);
+    font-size: 1.05rem;
+    margin-bottom: var(--space-md);
+    word-break: break-word;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .field label {
+    color: var(--color-ink-dim);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: linear-gradient(180deg, rgba(7, 11, 19, 0.9), var(--color-deep));
+    border: 1px solid var(--color-border-hi);
+    border-left: 3px solid var(--color-cyan);
+    color: var(--color-ink);
+    padding: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+    border-left-color: var(--color-sees);
+    box-shadow: 0 0 18px var(--color-cyan-dim), inset 0 0 12px rgba(73, 211, 242, 0.05);
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+  }
+
+  .btn {
+    justify-self: start;
+    display: inline-block;
+    padding: var(--space-sm) var(--space-xl);
+    background: linear-gradient(120deg, var(--color-cyan), var(--color-ice));
+    color: var(--color-deep);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-3px) skewX(-3deg);
+    box-shadow: 0 8px 24px var(--color-cyan-dim);
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro'
+import Panel from '../ui/Panel.astro'
+---
+
+<section id="about">
+  <SectionTitle eyebrow="About // 02" title="Acerca de" />
+  <div class="about-content reveal">
+    <Panel title="PERFIL">
+      <p>
+        Biografía breve: tu formación, tu trayectoria y lo que te apasiona.
+      </p>
+    </Panel>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--space-lg) var(--space-md);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .about-content {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+</style>

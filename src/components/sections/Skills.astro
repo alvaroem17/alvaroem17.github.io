@@ -1,0 +1,89 @@
+---
+import { skills } from '../../config/skills'
+import SectionTitle from '../ui/SectionTitle.astro'
+---
+
+<section id="skills">
+  <SectionTitle eyebrow="Skills // 04" title="Habilidades" />
+  <div class="skills-list">
+    {skills.map((skill) => (
+      <div class="skill reveal">
+        <div class="skill-head">
+          <span class="skill-name mono">{skill.name}</span>
+          <span class="skill-value mono">LVL {skill.level}</span>
+        </div>
+        <div class="skill-track clip-notch" aria-hidden="true">
+          <div class="skill-fill" style={`width: ${skill.level}%`}></div>
+          <span class="skill-halo"></span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--space-lg) var(--space-md);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .skills-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .skill-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-xs);
+  }
+
+  .skill-name {
+    color: var(--color-ink);
+    font-size: 0.78rem;
+  }
+
+  .skill-value {
+    color: var(--color-cyan);
+    font-size: 0.72rem;
+  }
+
+  .skill-track {
+    position: relative;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, var(--color-deep) 0 34px, var(--color-surface-hi) 34px 36px);
+    border: 1px solid var(--color-border-hi);
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(35, 155, 190, 0.9), var(--color-cyan));
+    box-shadow: inset -6px 0 0 rgba(7, 11, 19, 0.35);
+    transition: width 0.7s ease;
+  }
+
+  .skill-halo {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translateY(-50%) rotate(45deg);
+    background: var(--color-ice);
+    box-shadow: 0 0 10px var(--color-cyan);
+  }
+
+  .skill-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(7, 11, 19, 0.4);
+  }
+</style>

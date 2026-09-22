@@ -1,0 +1,228 @@
+:root {
+  --color-bg: #070b13;
+  --color-deep: #05070c;
+  --color-surface: #0e1524;
+  --color-surface-hi: #142039;
+  --color-border: #1c2b47;
+  --color-border-hi: #2b4370;
+  --color-ink: #eaf4ff;
+  --color-ink-dim: #7f9cbf;
+  --color-cyan: #49d3f2;
+  --color-ice: #b8ecff;
+  --color-sees: #e6484b;
+  --color-glass: rgba(130, 200, 255, 0.07);
+  --color-cyan-dim: rgba(73, 211, 242, 0.12);
+  --color-sees-dim: rgba(230, 72, 75, 0.14);
+
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-logo: 'Michroma', 'Arial Black', sans-serif;
+  --font-body: 'Rajdhani', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 5rem;
+
+  --panel-angle: 14px;
+  --clip-corner: polygon(
+    0 0,
+    calc(100% - var(--panel-angle)) 0,
+    100% var(--panel-angle),
+    100% 100%,
+    var(--panel-angle) 100%,
+    0 calc(100% - var(--panel-angle))
+  );
+  --clip-notch: polygon(0 0, 100% 0, 100% 100%, var(--panel-angle) 100%, 0 calc(100% - var(--panel-angle)));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(43, 67, 112, 0.35), transparent 60%),
+    radial-gradient(ellipse at 85% 100%, rgba(73, 211, 242, 0.08), transparent 55%),
+    linear-gradient(180deg, var(--color-deep), var(--color-bg) 30%, #0a1220 70%, var(--color-deep));
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-cyan);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--color-cyan);
+  color: var(--color-deep);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hi);
+  border: 2px solid var(--color-deep);
+}
+
+.clip {
+  clip-path: var(--clip-corner);
+}
+
+.clip-notch {
+  clip-path: var(--clip-notch);
+}
+
+.hex {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.corner-frame {
+  position: relative;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--color-cyan);
+  border-left: 2px solid var(--color-cyan);
+}
+
+.corner-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--color-cyan);
+  border-right: 2px solid var(--color-cyan);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatDrift {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--bubble-opacity, 0.05);
+  }
+  90% {
+    opacity: var(--bubble-opacity, 0.05);
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--bubble-drift, 0px));
+    opacity: 0;
+  }
+}
+
+@keyframes sonarPulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -160% 0;
+  }
+  100% {
+    background-position: 260% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

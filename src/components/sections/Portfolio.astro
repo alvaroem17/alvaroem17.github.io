@@ -1,0 +1,163 @@
+---
+import { projects } from '../../config/projects'
+import SectionTitle from '../ui/SectionTitle.astro'
+---
+
+<section id="portfolio">
+  <SectionTitle eyebrow="Portfolio // 05" title="Mi trabajo" />
+  <div class="projects-grid">
+    {projects.map((project, i) => (
+      <article class="project-card clip reveal">
+        <span class="panel-glass" aria-hidden="true"></span>
+        <header class="project-head">
+          <span class="mono project-index">0{i + 1}</span>
+          <span class="project-marker" aria-hidden="true"></span>
+        </header>
+        {project.image && <img class="project-img" src={project.image} alt={project.title} />}
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        {project.url !== '#' && (
+          <a class="project-link mono" href={project.url} target="_blank" rel="noopener noreferrer">
+            Ver proyecto ▸
+          </a>
+        )}
+        <span class="project-corner" aria-hidden="true"></span>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--space-lg) var(--space-md);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: var(--space-md);
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+
+  .project-card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(73, 211, 242, 0.06), transparent 40%), var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+    padding-top: var(--space-lg);
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .projects-grid > .project-card:nth-child(odd) {
+    transform: translateY(var(--space-md));
+  }
+
+  .project-card:hover {
+    border-color: var(--color-cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--color-cyan-dim);
+  }
+
+  .projects-grid > .project-card:nth-child(odd):hover {
+    transform: translateY(calc(var(--space-md) - 4px));
+  }
+
+  .panel-glass {
+    position: absolute;
+    top: 0;
+    right: -15%;
+    width: 40%;
+    height: 130%;
+    background: linear-gradient(110deg, transparent, var(--color-glass), transparent);
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+    position: relative;
+  }
+
+  .project-index {
+    color: var(--color-cyan);
+  }
+
+  .project-marker {
+    width: 10px;
+    height: 10px;
+    background: var(--color-cyan);
+    transform: rotate(45deg);
+  }
+
+  .project-img {
+    margin-bottom: var(--space-sm);
+    border: 1px solid var(--color-border-hi);
+    filter: saturate(0.9);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .project-card:hover .project-img {
+    filter: saturate(1.15);
+  }
+
+  .project-card h3 {
+    color: var(--color-ice);
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    margin-bottom: var(--space-xs);
+  }
+
+  .project-card p {
+    color: var(--color-ink-dim);
+    margin: 0 0 var(--space-sm);
+  }
+
+  .project-link {
+    position: relative;
+    color: var(--color-cyan);
+    padding-bottom: 0.2rem;
+  }
+
+  .project-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-sees));
+    transform: scaleX(0.4);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  .project-link:hover {
+    color: var(--color-ice);
+  }
+
+  .project-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .project-corner {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 18px;
+    height: 18px;
+    border-top: 2px solid var(--color-cyan);
+    border-left: 2px solid var(--color-cyan);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .project-card:hover .project-corner {
+    opacity: 1;
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import { services } from '../../config/services'
+import SectionTitle from '../ui/SectionTitle.astro'
+---
+
+<section id="services">
+  <SectionTitle eyebrow="Services // 03" title="Servicios" />
+  <div class="services-grid">
+    {services.map((service, i) => (
+      <article class="service-card clip reveal">
+        <span class="mono service-index">{String(i + 1).padStart(2, '0')}</span>
+        <span class="service-tag clip-notch mono">{service.title}</span>
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+        <span class="service-corner" aria-hidden="true"></span>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--space-lg) var(--space-md);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-md);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(73, 211, 242, 0.07), transparent 48%), var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-lg) var(--space-md);
+    padding-top: clamp(4rem, 8vw, 5.5rem);
+    transition: border-color 0.2s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .services-grid > .service-card:nth-child(even) {
+    transform: translateY(var(--space-md));
+  }
+
+  .service-card:hover {
+    border-color: var(--color-cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px var(--color-cyan-dim);
+  }
+
+  .services-grid > .service-card:nth-child(even):hover {
+    transform: translateY(calc(var(--space-md) - 4px));
+  }
+
+  .service-index {
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    color: var(--color-cyan);
+  }
+
+  .service-tag {
+    position: absolute;
+    top: 0;
+    right: var(--space-md);
+    padding: 0.25rem 0.7rem;
+    background: linear-gradient(120deg, var(--color-sees), #c93336);
+    color: var(--color-ink);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+  }
+
+  .service-card h3 {
+    color: var(--color-ice);
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    margin-bottom: var(--space-xs);
+  }
+
+  .service-card p {
+    color: var(--color-ink-dim);
+  }
+
+  .service-corner {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 18px;
+    height: 18px;
+    border-bottom: 2px solid var(--color-cyan);
+    border-right: 2px solid var(--color-cyan);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .service-card:hover .service-corner {
+    opacity: 1;
+  }
+</style>
