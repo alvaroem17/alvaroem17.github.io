@@ -7,23 +7,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'Proyecto Uno',
-    description: 'Descripción breve del proyecto.',
+    title: 'Plataforma de formación corporativa',
+    description:
+      'Aplicación full-stack con Node.js, Vue 3, React y MongoDB para un programa de formación empresarial, con creación de cursos asistida por inteligencia artificial y APIs REST y GraphQL.',
     url: '#',
   },
   {
-    title: 'Proyecto Dos',
-    description: 'Descripción breve del proyecto.',
+    title: 'APIs REST y GraphQL',
+    description:
+      'Diseño, creación y consumo de APIs REST y GraphQL para aplicaciones web full-stack, con modelado avanzado de datos en MongoDB mediante Mongoose.',
     url: '#',
   },
   {
-    title: 'Proyecto Tres',
-    description: 'Descripción breve del proyecto.',
+    title: 'Aplicaciones empresariales con WinDev',
+    description:
+      'Desarrollo y mantenimiento de aplicaciones de negocio durante las prácticas, incluyendo la optimización de consultas de base de datos para mejorar el rendimiento del sistema.',
     url: '#',
   },
   {
-    title: 'Proyecto Cuatro',
-    description: 'Descripción breve del proyecto.',
+    title: 'Migración de código legacy (BASIC)',
+    description:
+      'Participación en la migración de módulos de un código base heredado en BASIC, incorporando nuevas funcionalidades y mejoras de usabilidad.',
     url: '#',
   },
 ]

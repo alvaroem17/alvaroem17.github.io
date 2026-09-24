@@ -5,15 +5,23 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    title: 'Desarrollo Web',
-    description: 'Descripción del servicio.',
+    title: 'Desarrollo Full-Stack',
+    description:
+      'Aplicaciones web completas con Vue 3, React, Node.js y Express, desde la base de datos hasta la interfaz.',
   },
   {
-    title: 'Diseño UI/UX',
-    description: 'Descripción del servicio.',
+    title: 'Front-end & Interfaces',
+    description:
+      'Interfaces interactivas y accesibles con Tailwind CSS, componentes reutilizables y una experiencia de usuario cuidada.',
   },
   {
-    title: 'Consultoría',
-    description: 'Descripción del servicio.',
+    title: 'APIs & Bases de Datos',
+    description:
+      'APIs REST y GraphQL con MongoDB (Mongoose) y SQL/MySQL, optimizadas para rendimiento y escalabilidad.',
+  },
+  {
+    title: 'Formación & Mentoría',
+    description:
+      'Instructor de bootcamp full-stack: mentoría a estudiantes y diseño de prompts y material formativo con inteligencia artificial.',
   },
 ]
