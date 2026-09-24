@@ -36,7 +36,8 @@ import SectionTitle from '../ui/SectionTitle.astro'
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: var(--space-md);
+    column-gap: var(--space-md);
+    row-gap: calc(var(--space-md) + var(--space-xs));
     max-width: 1050px;
     margin: 0 auto;
   }
@@ -52,7 +53,7 @@ import SectionTitle from '../ui/SectionTitle.astro'
   }
 
   .projects-grid > .project-card:nth-child(odd) {
-    transform: translateY(var(--space-md));
+    transform: translateY(var(--space-xs));
   }
 
   .project-card:hover {
@@ -62,7 +63,7 @@ import SectionTitle from '../ui/SectionTitle.astro'
   }
 
   .projects-grid > .project-card:nth-child(odd):hover {
-    transform: translateY(calc(var(--space-md) - 4px));
+    transform: translateY(calc(var(--space-xs) - 4px));
   }
 
   .panel-glass {

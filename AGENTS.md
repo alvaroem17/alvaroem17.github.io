@@ -49,6 +49,7 @@ npx astro check    # typecheck + diagnostics
 
 ```
 public/                     # assets estáticos (images, favicon)
+design.md                   # design system normativo (tokens, do/don't) / normative design system
 src/
   layouts/
     Layout.astro            # shell global (head, SEO, nav, footer) + JS vanilla (scrollspy, reveal, burbujas)

@@ -176,7 +176,8 @@ const navItems = [
 
   .nav-links {
     display: flex;
-    gap: var(--space-xs);
+    justify-content: flex-end;
+    gap: var(--space-sm);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -346,6 +347,10 @@ const navItems = [
   @media (max-width: 640px) {
     .nav-brand-name {
       display: none;
+    }
+
+    .nav-links {
+      gap: var(--space-xs);
     }
 
     .nav-link {
