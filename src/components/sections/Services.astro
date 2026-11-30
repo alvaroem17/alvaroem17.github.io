@@ -3,100 +3,73 @@ import { services } from '../../config/services'
 import SectionTitle from '../ui/SectionTitle.astro'
 ---
 
-<section id="services">
-  <SectionTitle eyebrow="Services // 03" title="Servicios" />
-  <div class="services-grid">
-    {services.map((service, i) => (
-      <article class="service-card clip reveal">
-        <span class="mono service-index">{String(i + 1).padStart(2, '0')}</span>
-        <span class="service-tag clip-notch mono">{service.title}</span>
+<section id="services" class="lesson">
+  <SectionTitle title="Qué hago" />
+
+  <ul class="services">
+    {services.map((service) => (
+      <li class:list={['service', { 'service--systems': service.systems }]}>
         <h3>{service.title}</h3>
         <p>{service.description}</p>
-        <span class="service-corner" aria-hidden="true"></span>
-      </article>
+      </li>
     ))}
-  </div>
+  </ul>
 </section>
 
 <style>
-  section {
-    padding: var(--space-lg) var(--space-md);
-    scroll-margin-top: 5.5rem;
-  }
-
-  .services-grid {
+  .services {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--space-md);
-    max-width: 1000px;
-    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .service-card {
-    position: relative;
-    background: linear-gradient(160deg, rgba(73, 211, 242, 0.07), transparent 48%), var(--color-surface);
-    border: 1px solid var(--color-border);
-    padding: var(--space-lg) var(--space-md);
-    padding-top: clamp(4rem, 8vw, 5.5rem);
-    transition: border-color 0.2s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  .service {
+    padding: var(--s3) var(--s4) var(--s4) 0;
   }
 
-  .services-grid > .service-card:nth-child(even) {
-    transform: translateY(var(--space-md));
+  .service:nth-child(even) {
+    padding-left: var(--s4);
+    padding-right: 0;
+    border-left: 3px solid var(--ink);
   }
 
-  .service-card:hover {
-    border-color: var(--color-cyan);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px var(--color-cyan-dim);
+  .service:nth-child(n + 3) {
+    border-top: 3px solid var(--ink);
   }
 
-  .services-grid > .service-card:nth-child(even):hover {
-    transform: translateY(calc(var(--space-md) - 4px));
+  .service h3 {
+    margin-bottom: var(--s1);
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    color: var(--blue);
   }
 
-  .service-index {
-    position: absolute;
-    top: var(--space-sm);
-    left: var(--space-sm);
-    color: var(--color-cyan);
+  .service--systems h3 {
+    color: var(--green);
   }
 
-  .service-tag {
-    position: absolute;
-    top: 0;
-    right: var(--space-md);
-    padding: 0.25rem 0.7rem;
-    background: linear-gradient(120deg, var(--color-sees), #c93336);
-    color: var(--color-ink);
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
+  .service:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
-  .service-card h3 {
-    color: var(--color-ice);
-    font-size: 1.3rem;
-    letter-spacing: 0.12em;
-    margin-bottom: var(--space-xs);
+  .service p {
+    max-width: 32rem;
   }
 
-  .service-card p {
-    color: var(--color-ink-dim);
-  }
+  @media (max-width: 720px) {
+    .services {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
-  .service-corner {
-    position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 18px;
-    height: 18px;
-    border-bottom: 2px solid var(--color-cyan);
-    border-right: 2px solid var(--color-cyan);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
+    .service,
+    .service:nth-child(even) {
+      padding: var(--s3) 0;
+      border-left: 0;
+    }
 
-  .service-card:hover .service-corner {
-    opacity: 1;
+    .service + .service {
+      border-top: 3px solid var(--ink);
+    }
   }
 </style>

@@ -1,18 +1,12 @@
-export interface Skill {
-  name: string
-  level: number
+export interface SkillGroup {
+  area: string
+  items: string[]
+  systems?: boolean
 }
 
-export const skills: Skill[] = [
-  { name: 'JavaScript', level: 90 },
-  { name: 'HTML / CSS', level: 90 },
-  { name: 'Vue.js', level: 85 },
-  { name: 'Node.js / Express', level: 80 },
-  { name: 'REST / GraphQL', level: 80 },
-  { name: 'Tailwind CSS', level: 80 },
-  { name: 'MongoDB / Mongoose', level: 75 },
-  { name: 'SQL / MySQL', level: 75 },
-  { name: 'React', level: 70 },
-  { name: 'Git / Linux / Docker', level: 70 },
-  { name: 'PHP / Laravel', level: 60 },
+export const skillGroups: SkillGroup[] = [
+  { area: 'Frontend', items: ['JavaScript', 'HTML / CSS', 'Vue.js', 'React', 'Tailwind CSS'] },
+  { area: 'Backend', items: ['Node.js / Express', 'REST / GraphQL', 'PHP / Laravel'] },
+  { area: 'Datos', items: ['MongoDB / Mongoose', 'SQL / MySQL'] },
+  { area: 'Sistemas', items: ['Linux', 'Docker', 'Git', 'Redes'], systems: true },
 ]

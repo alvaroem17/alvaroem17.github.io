@@ -1,150 +1,87 @@
 ---
 import { site } from '../../config/site'
+import { socialLinks } from '../../config/social'
 import SectionTitle from '../ui/SectionTitle.astro'
 ---
 
-<section id="contact">
-  <SectionTitle eyebrow="Contact // 06" title="Contacto" />
-  <div class="contact-wrap reveal">
-    <div class="contact-content clip">
-      <span class="panel-glass" aria-hidden="true"></span>
-      <div class="contact-info">
-        <p class="mono contact-label">EMAIL</p>
-        <p class="contact-value">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-        {site.location && (
-          <>
-            <p class="mono contact-label">UBICACIÓN</p>
-            <p class="contact-value">{site.location}</p>
-          </>
-        )}
-      </div>
-      <form class="contact-form" action="#" method="post">
-        <div class="field">
-          <label class="mono" for="name">Nombre</label>
-          <input class="clip-notch" id="name" name="name" type="text" autocomplete="name" required />
-        </div>
-        <div class="field">
-          <label class="mono" for="email">Email</label>
-          <input class="clip-notch" id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="field">
-          <label class="mono" for="message">Mensaje</label>
-          <textarea class="clip-notch" id="message" name="message" rows="5" required></textarea>
-        </div>
-        <button class="btn clip-notch" type="submit">Enviar ▸</button>
-      </form>
-    </div>
-  </div>
+<section id="contact" class="lesson contact">
+  <SectionTitle title="Contacto" />
+
+  <p class="contact-lead">¿Buscas un desarrollador full-stack para tu equipo? Escríbeme y hablamos.</p>
+
+  {site.email && (
+    <a class="contact-email" href={`mailto:${site.email}`} data-draw>
+      {site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}
+      <svg viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ink-line" pathLength="1" d="M4 9 C 120 4, 280 13, 396 6" />
+      </svg>
+    </a>
+  )}
+
+  <ul class="contact-more">
+    {socialLinks.map((link) => (
+      <li>
+        <a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
+      </li>
+    ))}
+    {site.location && <li>{site.location}</li>}
+  </ul>
 </section>
 
 <style>
-  section {
-    padding: var(--space-lg) var(--space-md);
-    scroll-margin-top: 5.5rem;
+  .contact {
+    padding-bottom: var(--s6);
   }
 
-  .contact-wrap {
-    max-width: 940px;
-    margin: 0 auto;
+  .contact-lead {
+    max-width: 36rem;
+    font-size: 1.2rem;
   }
 
-  .contact-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-lg);
-    background: linear-gradient(160deg, rgba(73, 211, 242, 0.06), transparent 40%), var(--color-surface);
-    border: 1px solid var(--color-border);
-    padding: var(--space-lg);
+  .contact-email {
     position: relative;
-    overflow: hidden;
-  }
-
-  .panel-glass {
-    position: absolute;
-    top: -20%;
-    left: -10%;
-    width: 50%;
-    height: 140%;
-    background: linear-gradient(110deg, transparent, var(--color-glass), transparent);
-    transform: rotate(10deg);
-    pointer-events: none;
-  }
-
-  .contact-info,
-  .contact-form {
-    position: relative;
-  }
-
-  .contact-label {
-    color: var(--color-cyan);
-    margin-bottom: 0.15rem;
-  }
-
-  .contact-value {
-    color: var(--color-ink-dim);
-    font-size: 1.05rem;
-    margin-bottom: var(--space-md);
-    word-break: break-word;
-  }
-
-  .contact-form {
-    display: grid;
-    gap: var(--space-sm);
-  }
-
-  .field {
-    display: grid;
-    gap: 0.25rem;
-  }
-
-  .field label {
-    color: var(--color-ink-dim);
-  }
-
-  .contact-form input,
-  .contact-form textarea {
-    background: linear-gradient(180deg, rgba(7, 11, 19, 0.9), var(--color-deep));
-    border: 1px solid var(--color-border-hi);
-    border-left: 3px solid var(--color-cyan);
-    color: var(--color-ink);
-    padding: var(--space-sm);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.2s ease;
-  }
-
-  .contact-form input:focus,
-  .contact-form textarea:focus {
-    outline: none;
-    border-color: var(--color-cyan);
-    border-left-color: var(--color-sees);
-    box-shadow: 0 0 18px var(--color-cyan-dim), inset 0 0 12px rgba(73, 211, 242, 0.05);
-  }
-
-  .contact-form textarea {
-    resize: vertical;
-  }
-
-  .btn {
-    justify-self: start;
     display: inline-block;
-    padding: var(--space-sm) var(--space-xl);
-    background: linear-gradient(120deg, var(--color-cyan), var(--color-ice));
-    color: var(--color-deep);
-    font-family: var(--font-display);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    border: 0;
-    cursor: pointer;
-    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    margin-top: var(--s3);
+    color: var(--ink);
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 5vw, 3.25rem);
+    line-height: 1.2;
+    text-decoration: none;
+    overflow-wrap: break-word;
+    transition: color 0.2s ease;
   }
 
-  .btn:hover {
-    filter: brightness(1.1);
-    transform: translateY(-3px) skewX(-3deg);
-    box-shadow: 0 8px 24px var(--color-cyan-dim);
+  .contact-email:hover {
+    color: var(--red);
+  }
+
+  .contact-email svg {
+    position: absolute;
+    left: 0;
+    bottom: -0.15em;
+    width: 100%;
+    height: 0.3em;
+    overflow: visible;
+  }
+
+  .contact-email .ink-line {
+    stroke: var(--red);
+    stroke-width: 5;
+  }
+
+  .contact-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s4);
+    margin: var(--s4) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  .contact-more a {
+    font-weight: 600;
   }
 </style>

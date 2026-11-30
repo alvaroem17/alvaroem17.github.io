@@ -1,142 +1,38 @@
 ---
 interface Props {
-  eyebrow?: string
   title: string
 }
 
-const { eyebrow, title } = Astro.props
+const { title } = Astro.props
 ---
 
-<div class="section-title reveal">
-  <div class="title-skew clip-notch">
-    <span class="title-number">{eyebrow}</span>
-  </div>
-  <div class="title-body">
-    <h2>{title}</h2>
-    <div class="title-data mono">
-      <span class="title-caret" aria-hidden="true"></span>
-      <span>{eyebrow}</span>
-      <span class="title-slashes">///</span>
-    </div>
-  </div>
-  <div class="title-fragment" aria-hidden="true"></div>
-  <div class="title-rule" aria-hidden="true"></div>
-</div>
+<h2 class="section-title" data-draw>
+  {title}
+  <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ink-line" pathLength="1" d="M3 9 C 52 4, 118 12, 197 6" />
+  </svg>
+</h2>
 
 <style>
   .section-title {
     position: relative;
-    display: flex;
-    align-items: stretch;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-lg);
-    padding-bottom: var(--space-sm);
+    display: inline-block;
+    margin-bottom: var(--s4);
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    color: var(--ink);
+  }
+
+  svg {
+    position: absolute;
+    left: -0.1em;
+    bottom: -0.2em;
+    width: calc(100% + 0.2em);
+    height: 0.35em;
     overflow: visible;
   }
 
-  .title-rule {
-    flex: 1;
-    min-width: 40px;
-    align-self: center;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-cyan), var(--color-border-hi), transparent);
-    position: relative;
-  }
-
-  .title-rule::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: -3px;
-    width: 8px;
-    height: 8px;
-    background: var(--color-sees);
-    transform: rotate(45deg);
-  }
-
-  .title-skew {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 var(--space-md);
-    background: linear-gradient(120deg, var(--color-cyan), var(--color-ice));
-    align-self: stretch;
-  }
-
-  .title-number {
-    font-family: var(--font-mono);
-    color: var(--color-deep);
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    white-space: nowrap;
-  }
-
-  .title-body {
-    padding-top: 0.2rem;
-  }
-
-  .title-body h2 {
-    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
-    font-weight: 600;
-    color: var(--color-ink);
-    line-height: 1;
-    letter-spacing: 0.1em;
-    position: relative;
-  }
-
-  .title-body h2::after {
-    content: '';
-    position: absolute;
-    right: -18px;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    background: var(--color-cyan);
-    transform: rotate(45deg);
-  }
-
-  .title-data {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.35rem;
-    color: var(--color-ink-dim);
-    letter-spacing: 0.28em;
-  }
-
-  .title-data .title-slashes {
-    color: var(--color-sees);
-  }
-
-  .title-caret {
-    width: 6px;
-    height: 6px;
-    background: var(--color-cyan);
-    transform: rotate(45deg);
-  }
-
-  .title-fragment {
-    position: absolute;
-    top: -14px;
-    right: 22%;
-    width: 34px;
-    height: 22px;
-    background: linear-gradient(120deg, var(--color-glass), transparent);
-    border: 1px solid var(--color-border-hi);
-    clip-path: var(--clip-corner);
-    transform: rotate(18deg);
-    pointer-events: none;
-  }
-
-  @media (max-width: 640px) {
-    .title-rule,
-    .title-fragment {
-      display: none;
-    }
-
-    .section-title {
-      gap: 0;
-    }
+  .ink-line {
+    stroke: var(--blue);
+    stroke-width: 4;
   }
 </style>

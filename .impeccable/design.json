@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T13:05:42+00:00",
+  "title": "Design System: Álvaro Estévez · Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Board White / Melamina",
+        "canonical": "oklch(97.5% 0.004 122)",
+        "tonalRamp": [
+          "oklch(15% 0.001 122)",
+          "oklch(26% 0.002 122)",
+          "oklch(37% 0.004 122)",
+          "oklch(48% 0.004 122)",
+          "oklch(59% 0.004 122)",
+          "oklch(70% 0.004 122)",
+          "oklch(82% 0.003 122)",
+          "oklch(95% 0.001 122)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper / Papel",
+        "canonical": "oklch(100% 0 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(59% 0.000 90)",
+          "oklch(70% 0.000 90)",
+          "oklch(82% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "note": {
+        "role": "tertiary",
+        "displayName": "Sticky Note / Post-it",
+        "canonical": "oklch(91.2% 0.127 96)",
+        "tonalRamp": [
+          "oklch(15% 0.003 96)",
+          "oklch(26% 0.017 96)",
+          "oklch(37% 0.041 96)",
+          "oklch(48% 0.061 96)",
+          "oklch(59% 0.078 96)",
+          "oklch(70% 0.095 96)",
+          "oklch(82% 0.081 96)",
+          "oklch(95% 0.024 96)"
+        ]
+      },
+      "note-edge": {
+        "role": "tertiary",
+        "displayName": "Sticky Note Edge / Borde post-it",
+        "canonical": "oklch(84.1% 0.143 94)",
+        "tonalRamp": [
+          "oklch(15% 0.007 94)",
+          "oklch(26% 0.026 94)",
+          "oklch(37% 0.057 94)",
+          "oklch(48% 0.081 94)",
+          "oklch(59% 0.100 94)",
+          "oklch(70% 0.119 94)",
+          "oklch(82% 0.100 94)",
+          "oklch(95% 0.025 94)"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Aluminium / Aluminio",
+        "canonical": "oklch(83.1% 0.008 254)",
+        "tonalRamp": [
+          "oklch(15% 0.002 254)",
+          "oklch(26% 0.005 254)",
+          "oklch(37% 0.007 254)",
+          "oklch(48% 0.008 254)",
+          "oklch(59% 0.008 254)",
+          "oklch(70% 0.008 254)",
+          "oklch(82% 0.006 254)",
+          "oklch(95% 0.002 254)"
+        ]
+      },
+      "frame-hi": {
+        "role": "neutral",
+        "displayName": "Aluminium Highlight / Brillo",
+        "canonical": "oklch(94.8% 0.003 248)",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.002 248)",
+          "oklch(37% 0.003 248)",
+          "oklch(48% 0.003 248)",
+          "oklch(59% 0.003 248)",
+          "oklch(70% 0.003 248)",
+          "oklch(82% 0.002 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "frame-lo": {
+        "role": "neutral",
+        "displayName": "Aluminium Shadow / Sombra",
+        "canonical": "oklch(66.4% 0.012 252)",
+        "tonalRamp": [
+          "oklch(15% 0.001 252)",
+          "oklch(26% 0.004 252)",
+          "oklch(37% 0.007 252)",
+          "oklch(48% 0.009 252)",
+          "oklch(59% 0.011 252)",
+          "oklch(70% 0.011 252)",
+          "oklch(82% 0.007 252)",
+          "oklch(95% 0.002 252)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Black Marker / Rotulador negro",
+        "canonical": "oklch(23.0% 0.008 264)",
+        "tonalRamp": [
+          "oklch(15% 0.002 264)",
+          "oklch(26% 0.005 264)",
+          "oklch(37% 0.007 264)",
+          "oklch(48% 0.008 264)",
+          "oklch(59% 0.008 264)",
+          "oklch(70% 0.008 264)",
+          "oklch(82% 0.006 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink / Tinta suave",
+        "canonical": "oklch(42.6% 0.015 260)",
+        "tonalRamp": [
+          "oklch(15% 0.003 260)",
+          "oklch(26% 0.007 260)",
+          "oklch(37% 0.013 260)",
+          "oklch(48% 0.014 260)",
+          "oklch(59% 0.012 260)",
+          "oklch(70% 0.010 260)",
+          "oklch(82% 0.006 260)",
+          "oklch(95% 0.001 260)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Blue Marker / Rotulador azul",
+        "canonical": "oklch(48.4% 0.207 264)",
+        "tonalRamp": [
+          "oklch(15% 0.035 264)",
+          "oklch(26% 0.091 264)",
+          "oklch(37% 0.163 264)",
+          "oklch(48% 0.206 264)",
+          "oklch(59% 0.181 264)",
+          "oklch(70% 0.153 264)",
+          "oklch(82% 0.089 264)",
+          "oklch(95% 0.018 264)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Green Marker / Rotulador verde",
+        "canonical": "oklch(53.0% 0.124 155)",
+        "tonalRamp": [
+          "oklch(15% 0.019 155)",
+          "oklch(26% 0.050 155)",
+          "oklch(37% 0.092 155)",
+          "oklch(48% 0.117 155)",
+          "oklch(59% 0.115 155)",
+          "oklch(70% 0.099 155)",
+          "oklch(82% 0.058 155)",
+          "oklch(95% 0.012 155)"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Red Marker / Rotulador rojo",
+        "canonical": "oklch(55.0% 0.191 28)",
+        "tonalRamp": [
+          "oklch(15% 0.028 28)",
+          "oklch(26% 0.075 28)",
+          "oklch(37% 0.137 28)",
+          "oklch(48% 0.175 28)",
+          "oklch(59% 0.182 28)",
+          "oklch(70% 0.157 28)",
+          "oklch(82% 0.093 28)",
+          "oklch(95% 0.020 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name only (Kalam 700)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the contact email (Kalam 700)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 subheads, magnet-card titles (Kalam 700, 1.6–2rem)."
+      },
+      "annotation": {
+        "displayName": "Annotation",
+        "purpose": "Hand-written margin notes with an arrow (Kalam 400, .board-note)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text (Atkinson Hyperlegible Next)."
+      },
+      "body-lead": {
+        "displayName": "Lead",
+        "purpose": "Hero and section leads."
+      },
+      "entry-title": {
+        "displayName": "Entry title",
+        "purpose": "Role names in the timeline."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation, place/date metadata, note links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper",
+        "value": "0 2px 4px rgba(27, 29, 33, 0.08), 0 10px 22px -8px rgba(27, 29, 33, 0.22)",
+        "purpose": "--shadow-paper: magnet cards, skip link."
+      },
+      {
+        "name": "paper-lifted",
+        "value": "0 4px 6px rgba(27, 29, 33, 0.08), 0 18px 30px -10px rgba(27, 29, 33, 0.3)",
+        "purpose": "Magnet-card hover/focus."
+      },
+      {
+        "name": "sticky-note",
+        "value": "0 1px 2px rgba(27, 29, 33, 0.1), 0 14px 18px -12px rgba(27, 29, 33, 0.35)",
+        "purpose": "Project sticky notes."
+      },
+      {
+        "name": "magnet",
+        "value": "0 3px 5px rgba(27, 29, 33, 0.3)",
+        "purpose": "Magnets; timeline dots use 0 2px 3px at the same alpha."
+      },
+      {
+        "name": "board-recess",
+        "value": "inset 0 0 0 1px #8e949b, inset 0 3px 8px rgba(27, 29, 33, 0.08)",
+        "purpose": "The board sitting inside the frame."
+      },
+      {
+        "name": "rail",
+        "value": "0 6px 12px -8px rgba(27, 29, 33, 0.35)",
+        "purpose": "Top aluminium rail."
+      },
+      {
+        "name": "tray",
+        "value": "inset 0 6px 10px -6px rgba(27, 29, 33, 0.4)",
+        "purpose": "Bottom marker tray."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "--ease-out: stroke draw-on and paper straighten/lift."
+      },
+      {
+        "name": "draw-on",
+        "value": "stroke-dashoffset 1 → 0, 0.9s ease-out, +0.15s per stroke (2nd–6th)",
+        "purpose": ".ink-line with pathLength=1 inside [data-draw]; IntersectionObserver threshold 0.35 adds .is-drawn once. Off without html.js-draw (reduced motion or navigator.webdriver)."
+      },
+      {
+        "name": "nav-underline",
+        "value": "stroke-dashoffset 0.5s ease-out",
+        "purpose": "Red active underline on the rail."
+      },
+      {
+        "name": "paper-hover",
+        "value": "transform 0.35s ease-out",
+        "purpose": "Magnet cards and notes straighten and lift on hover."
+      },
+      {
+        "name": "diagram-text",
+        "value": "opacity 0.6s ease 0.5s",
+        "purpose": "Diagram labels fade in after strokes."
+      },
+      {
+        "name": "color-hover",
+        "value": "color 0.2s ease",
+        "purpose": "Nav links and contact email."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-hero",
+        "value": "900px"
+      },
+      {
+        "name": "single-column",
+        "value": "720px"
+      },
+      {
+        "name": "tall-diagram",
+        "value": "640px"
+      },
+      {
+        "name": "narrow",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Magnet Card",
+      "kind": "button",
+      "refersTo": "magnet-card-primary",
+      "description": "«Escríbeme» mailto pinned by a red magnet; the primary action.",
+      "html": "<a class=\"ds-magnet-card ds-magnet-card--primary\" href=\"#\"><span class=\"ds-magnet\"></span><span class=\"ds-mc-title\">Escríbeme</span><span class=\"ds-mc-sub\">hola@ejemplo.dev</span></a>",
+      "css": ".ds-magnet-card{position:relative;display:inline-flex;flex-direction:column;min-width:13rem;padding:1.5rem 1.5rem 1rem;background:var(--paper,#fff);color:var(--ink,#1b1d21);text-decoration:none;border-radius:3px;box-shadow:0 2px 4px rgba(27,29,33,.08),0 10px 22px -8px rgba(27,29,33,.22);transform:rotate(-1deg);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-magnet-card:hover,.ds-magnet-card:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 4px 6px rgba(27,29,33,.08),0 18px 30px -10px rgba(27,29,33,.3)}.ds-magnet-card:focus-visible{outline:3px solid var(--blue,#1f4fd1);outline-offset:3px}.ds-magnet{position:absolute;top:-.65rem;left:50%;width:1.5rem;height:1.5rem;margin-left:-.75rem;border-radius:50%;background:var(--red,#c9302a);box-shadow:0 3px 5px rgba(27,29,33,.3)}.ds-mc-title{font-family:Kalam,'Comic Neue',cursive;font-weight:700;font-size:1.6rem;line-height:1.1}.ds-magnet-card--primary .ds-mc-title{color:var(--red,#c9302a)}.ds-mc-sub{color:var(--ink-soft,#4a4f57);font-size:.9rem}"
+    },
+    {
+      "name": "Magnet Card",
+      "kind": "button",
+      "refersTo": "magnet-card",
+      "description": "Secondary link (LinkedIn) on white paper with a blue magnet.",
+      "html": "<a class=\"ds-magnet-card\" href=\"#\"><span class=\"ds-magnet ds-magnet--blue\"></span><span class=\"ds-mc-title\">LinkedIn</span><span class=\"ds-mc-sub\">Ver perfil completo</span></a>",
+      "css": ".ds-magnet-card{position:relative;display:inline-flex;flex-direction:column;min-width:13rem;padding:1.5rem 1.5rem 1rem;background:var(--paper,#fff);color:var(--ink,#1b1d21);text-decoration:none;border-radius:3px;box-shadow:0 2px 4px rgba(27,29,33,.08),0 10px 22px -8px rgba(27,29,33,.22);transform:rotate(1.2deg);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-magnet-card:hover,.ds-magnet-card:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 4px 6px rgba(27,29,33,.08),0 18px 30px -10px rgba(27,29,33,.3)}.ds-magnet-card:focus-visible{outline:3px solid var(--blue,#1f4fd1);outline-offset:3px}.ds-magnet{position:absolute;top:-.65rem;left:50%;width:1.5rem;height:1.5rem;margin-left:-.75rem;border-radius:50%;box-shadow:0 3px 5px rgba(27,29,33,.3)}.ds-magnet--blue{background:var(--blue,#1f4fd1)}.ds-mc-title{font-family:Kalam,'Comic Neue',cursive;font-weight:700;font-size:1.6rem;line-height:1.1}.ds-mc-sub{color:var(--ink-soft,#4a4f57);font-size:.9rem}"
+    },
+    {
+      "name": "Aluminium Rail Nav",
+      "kind": "nav",
+      "refersTo": "rail-nav-link",
+      "description": "Sticky aluminium top rail; active section gets a red hand-drawn underline.",
+      "html": "<header class=\"ds-rail\"><a class=\"ds-rail-brand\" href=\"#\">Álvaro Estévez</a><nav><a class=\"ds-rail-link is-active\" href=\"#\">Perfil<svg viewBox=\"0 0 100 10\" preserveAspectRatio=\"none\"><path d=\"M3 6 C 28 3, 62 8, 97 4\" pathLength=\"1\"/></svg></a><a class=\"ds-rail-link\" href=\"#\">Qué hago<svg viewBox=\"0 0 100 10\" preserveAspectRatio=\"none\"><path d=\"M3 6 C 28 3, 62 8, 97 4\" pathLength=\"1\"/></svg></a><a class=\"ds-rail-link\" href=\"#\">Stack<svg viewBox=\"0 0 100 10\" preserveAspectRatio=\"none\"><path d=\"M3 6 C 28 3, 62 8, 97 4\" pathLength=\"1\"/></svg></a></nav></header>",
+      "css": ".ds-rail{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:3.5rem;padding-inline:1.5rem;background:linear-gradient(180deg,#eceef0,#c4c8cd 55%,#b3b8be);border-bottom:1px solid #8e949b;box-shadow:0 6px 12px -8px rgba(27,29,33,.35)}.ds-rail nav{display:flex;gap:1.5rem}.ds-rail-brand{color:#1b1d21;font-family:Kalam,'Comic Neue',cursive;font-weight:700;font-size:1.3rem;text-decoration:none}.ds-rail-link{position:relative;padding:.5rem 0;color:#1b1d21;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;transition:color .2s ease}.ds-rail-link:hover{color:#1f4fd1}.ds-rail-link:focus-visible{outline:3px solid #1f4fd1;outline-offset:3px;border-radius:4px}.ds-rail-link svg{position:absolute;left:-2px;bottom:2px;width:calc(100% + 4px);height:8px;overflow:visible}.ds-rail-link path{fill:none;stroke:#c9302a;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.16,1,.3,1)}.ds-rail-link.is-active path,.ds-rail-link:hover path{stroke-dashoffset:0}"
+    },
+    {
+      "name": "Section Title",
+      "kind": "custom",
+      "refersTo": "section-title",
+      "description": "Kalam h2 with a blue hand-drawn underline that draws on entering view.",
+      "html": "<h2 class=\"ds-section-title\">Proyectos<svg viewBox=\"0 0 200 14\" preserveAspectRatio=\"none\"><path d=\"M3 9 C 52 4, 118 12, 197 6\" pathLength=\"1\"/></svg></h2>",
+      "css": ".ds-section-title{position:relative;display:inline-block;margin:0;font-family:Kalam,'Comic Neue',cursive;font-weight:700;line-height:1.1;font-size:clamp(2.25rem,4.5vw,3.25rem);color:#1b1d21}.ds-section-title svg{position:absolute;left:-.1em;bottom:-.2em;width:calc(100% + .2em);height:.35em;overflow:visible}.ds-section-title path{fill:none;stroke:#1f4fd1;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-draw .9s cubic-bezier(.16,1,.3,1) forwards}@keyframes ds-draw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.ds-section-title path{animation:none;stroke-dashoffset:0}}"
+    },
+    {
+      "name": "Timeline",
+      "kind": "custom",
+      "refersTo": "timeline",
+      "description": "Left 3px marker rule with flat magnet dots; blue for work, green for education.",
+      "html": "<ol class=\"ds-timeline\"><li><h4>Developer · Teacher</h4><p class=\"ds-ticket\"><span>Reboot Academy</span><span>Dic 2023 – Dic 2024</span></p></li><li><h4>Desarrollador WinDev · Becario</h4><p class=\"ds-ticket\"><span>Agencia Canteras</span><span>Jul 2022 – May 2023</span></p></li></ol>",
+      "css": ".ds-timeline{margin:0;padding:0 0 0 1.5rem;list-style:none;border-left:3px solid #1f4fd1;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#1b1d21}.ds-timeline li{position:relative}.ds-timeline li+li{margin-top:1.5rem}.ds-timeline li::before{content:'';position:absolute;top:.3rem;left:calc(-1.5rem - .6rem);width:.9rem;height:.9rem;border-radius:50%;background:#1f4fd1;box-shadow:0 2px 3px rgba(27,29,33,.3)}.ds-timeline h4{margin:0;font-size:1.15rem;line-height:1.3}.ds-ticket{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.15rem 0 0;color:#4a4f57;font-size:.95rem;font-variant-numeric:tabular-nums}.ds-ticket span:first-child{font-weight:600;color:#1b1d21}"
+    },
+    {
+      "name": "Services Table",
+      "kind": "custom",
+      "refersTo": "services",
+      "description": "2×2 grid split by 3px black rules, no boxes; blue Kalam headings.",
+      "html": "<ul class=\"ds-services\"><li><h3>Frontend</h3><p>Interfaces con Vue y React.</p></li><li><h3>Backend</h3><p>APIs REST y GraphQL.</p></li><li><h3>Sistemas</h3><p>Linux, Docker y redes.</p></li><li><h3>Formación</h3><p>Docencia y mentoría.</p></li></ul>",
+      "css": ".ds-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;list-style:none;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#1b1d21}.ds-services li{padding:1.5rem 2.5rem 2.5rem 0}.ds-services li:nth-child(even){padding-left:2.5rem;padding-right:0;border-left:3px solid #1b1d21}.ds-services li:nth-child(n+3){border-top:3px solid #1b1d21}.ds-services h3{margin:0 0 .5rem;font-family:Kalam,'Comic Neue',cursive;font-weight:700;line-height:1.1;font-size:2rem;color:#1f4fd1}.ds-services p{margin:0}"
+    },
+    {
+      "name": "Stack Group",
+      "kind": "custom",
+      "refersTo": "stack-group",
+      "description": "Kalam heading with a 3px rule and marker-dash list; systems group in green.",
+      "html": "<div class=\"ds-group\"><h3>Frontend</h3><ul><li>Vue.js</li><li>React</li></ul></div><div class=\"ds-group ds-group--systems\"><h3>Sistemas</h3><ul><li>Linux</li><li>Docker</li></ul></div>",
+      "css": ".ds-group{display:inline-block;vertical-align:top;width:12rem;margin-right:2.5rem;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#1b1d21}.ds-group h3{margin:0 0 1rem;padding-bottom:.5rem;font-family:Kalam,'Comic Neue',cursive;font-weight:700;line-height:1.1;font-size:1.75rem;color:#1f4fd1;border-bottom:3px solid currentColor}.ds-group--systems h3{color:#17804a}.ds-group ul{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}.ds-group li{display:flex;align-items:baseline;gap:.5rem;font-weight:600}.ds-group li::before{content:'';flex-shrink:0;width:.75rem;height:3px;border-radius:2px;background:#1f4fd1;transform:translateY(-.3em)}.ds-group--systems li::before{background:#17804a}"
+    },
+    {
+      "name": "Sticky-Note Project",
+      "kind": "card",
+      "refersTo": "sticky-note",
+      "description": "Yellow sticky note per project; link only when a real URL exists.",
+      "html": "<article class=\"ds-note\"><h3>Proyecto</h3><p>Descripción breve del proyecto.</p><a href=\"#\">Ver proyecto</a></article>",
+      "css": ".ds-note{display:flex;flex-direction:column;gap:.5rem;max-width:22rem;padding:2.5rem 1.5rem 1.5rem;background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 2.2rem),var(--note,#fbe27a);border-radius:2px;box-shadow:0 1px 2px rgba(27,29,33,.1),0 14px 18px -12px rgba(27,29,33,.35);transform:rotate(-1.2deg);transition:transform .35s cubic-bezier(.16,1,.3,1);font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}.ds-note:hover{transform:rotate(0) translateY(-2px)}.ds-note h3{margin:0;font-family:Kalam,'Comic Neue',cursive;font-weight:700;line-height:1.1;font-size:1.6rem;color:#1b1d21}.ds-note p{margin:0;color:#2b2a25}.ds-note a{align-self:flex-start;color:#1f4fd1;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.2em}.ds-note a:focus-visible{outline:3px solid #1f4fd1;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Contact Email",
+      "kind": "custom",
+      "refersTo": "contact-email",
+      "description": "Large Kalam email with a red hand-drawn underline; turns red on hover.",
+      "html": "<a class=\"ds-contact-email\" href=\"#\">hola@ejemplo.dev<svg viewBox=\"0 0 400 16\" preserveAspectRatio=\"none\"><path d=\"M4 9 C 120 4, 280 13, 396 6\" pathLength=\"1\"/></svg></a>",
+      "css": ".ds-contact-email{position:relative;display:inline-block;color:#1b1d21;font-family:Kalam,'Comic Neue',cursive;font-weight:700;font-size:clamp(1.35rem,5vw,3.25rem);line-height:1.2;text-decoration:none;transition:color .2s ease}.ds-contact-email:hover{color:#c9302a}.ds-contact-email:focus-visible{outline:3px solid #1f4fd1;outline-offset:3px;border-radius:4px}.ds-contact-email svg{position:absolute;left:0;bottom:-.15em;width:100%;height:.3em;overflow:visible}.ds-contact-email path{fill:none;stroke:#c9302a;stroke-width:5;stroke-linecap:round}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La pizarra a mitad de lección / The Whiteboard Mid-Lesson",
+    "overview": "ES: El sitio es una pizarra blanca dentro de un marco de aluminio, escrita por alguien que enseña lo que construye. El fondo es melamina blanca casi neutra; el marco y la bandeja son aluminio cepillado hecho con degradados; la paleta entera son cuatro rotuladores (negro, azul, verde, rojo), imanes redondos y post-its amarillos. Los títulos y anotaciones van a mano con rotulador (Kalam); el cuerpo va en una sans hiperlegible (Atkinson Hyperlegible Next). El trazo de rotulador se dibuja solo, una vez, al entrar cada parte en pantalla.\n\nEN: The site is a whiteboard inside an aluminium frame, written by someone who teaches what he builds. The ground is near-neutral white melamine; the frame and tray are brushed aluminium built from gradients; the whole palette is four markers (black, blue, green, red), round magnets and yellow sticky notes. Titles and annotations are hand-lettered in marker (Kalam); body copy is set in a hyper-legible sans (Atkinson Hyperlegible Next). Marker strokes draw themselves, once, as each part of the board enters view.\n\nES: Densidad media, calmada, de aula. Se rechaza el portfolio oscuro de desarrollador con acentos neón y el hero partido con foto y dos botones.\nEN: Medium density, calm, classroom-paced. It rejects the dark dev portfolio with neon accents and the split hero with a photo plus two buttons.",
+    "keyCharacteristics": [
+      "Marco de aluminio en los laterales, raíl superior y bandeja inferior / Aluminium frame on the sides, top rail and bottom tray.",
+      "Cuatro tintas con significado fijo / Four inks with fixed meaning.",
+      "Mano (Kalam) para titular y anotar, sans legible para leer / Hand (Kalam) to title and annotate, legible sans to read.",
+      "Papel físico con sombra suave y leve giro (tarjetas imantadas, post-its) / Physical paper with soft shadow and slight rotation (magnet cards, sticky notes).",
+      "Trazos SVG que se dibujan una vez al entrar en vista / SVG strokes that draw once on entering view."
+    ],
+    "rules": [
+      {
+        "name": "The Four Markers Rule. / Regla de los cuatro rotuladores",
+        "body": "Negro = estructura, azul = código y enlaces, verde = sistemas, rojo = atención y acción principal. Un color nuevo no entra; un rotulador no cambia de significado. / Black = structure, blue = code and links, green = systems, red = attention and the primary action. No fifth hue; no marker changes meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is Rare Rule. / Regla del rojo escaso",
+        "body": "El rojo solo marca puntos de atención: el nombre, el enlace activo, «Escríbeme», el email. Nunca como texto corrido ni decoración. / Red only marks points of attention: the name, the active link, \"Escríbeme\", the email. Never running text, never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Focus Ring Rule. / Regla del foco azul",
+        "body": "El foco de teclado es un contorno azul de 3px con 3px de separación, no rojo. / Keyboard focus is a 3px blue outline offset 3px, not red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hand Titles, Sans Reads Rule. / Regla mano titula, sans lee",
+        "body": "Kalam solo para titulares, anotaciones, el email y texto del diagrama. Párrafos, listas, metadatos y navegación siempre en Atkinson. / Kalam only for headings, annotations, the email and diagram text. Paragraphs, lists, metadata and navigation always in Atkinson.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Objects Cast Shadows Rule. / Regla solo los objetos dan sombra",
+        "body": "Texto, títulos, reglas y trazos de rotulador nunca llevan sombra: están escritos sobre la pizarra, no apoyados en ella. / Text, headings, rules and marker strokes never cast a shadow: they are written on the board, not resting on it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar solo las cuatro tintas con su significado: negro estructura, azul código/enlaces, verde sistemas, rojo atención y acción principal. / use only the four inks with their meaning.",
+      "**Do** dibujar subrayados, flechas y cajas como SVG `.ink-line` con `pathLength=\"1\"` dentro de `[data-draw]`, para que hereden el trazo y la animación. / draw underlines, arrows and boxes as `.ink-line` SVG with `pathLength=\"1\"` inside `[data-draw]`.",
+      "**Do** mantener Kalam para titulares y anotaciones y Atkinson Hyperlegible Next para todo lo que se lee. / keep Kalam for headings and annotations, Atkinson for everything that is read.",
+      "**Do** dar sombra suave (`--shadow-paper` o similar) y un giro de ±1.2° como máximo solo a objetos físicos: papel, post-its, imanes. / give soft shadow and at most ±1.2° rotation only to physical objects.",
+      "**Do** separar con reglas sólidas de 3px en `ink` o en el color del grupo, no con cajas. / separate with 3px solid rules, not boxes.",
+      "**Do** usar la escala `s1`–`s6` para todo espaciado. / use the `s1`–`s6` scale for all spacing.",
+      "**Do** dejar que el trazo se dibuje una vez y mostrarlo completo con movimiento reducido o automatización. / let strokes draw once, and render them complete under reduced motion or automation."
+    ],
+    "donts": [
+      "**Don't** volver al portfolio oscuro con acentos neón ni al hero partido con foto y dos botones. / return to the dark neon dev portfolio or the split photo-plus-two-buttons hero.",
+      "**Don't** añadir un quinto color de acento ni usar el rojo como texto corrido o decoración. / add a fifth accent hue or use red for running text or decoration.",
+      "**Don't** poner párrafos, listas ni navegación en Kalam. / set paragraphs, lists or navigation in Kalam.",
+      "**Don't** usar sombras duras desplazadas ni sombra sobre texto o trazos. / use hard offset shadows or put shadows on text and strokes.",
+      "**Don't** repetir la animación de dibujo, hacerla en bucle ni animar en scroll continuo. / replay, loop or scroll-scrub the draw animation.",
+      "**Don't** inventar enlaces, imágenes de relleno, métricas ni testimonios en las notas de proyecto. / invent links, placeholder images, metrics or testimonials in project notes."
+    ]
+  }
+}

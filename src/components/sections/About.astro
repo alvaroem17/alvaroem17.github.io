@@ -1,128 +1,188 @@
 ---
 import SectionTitle from '../ui/SectionTitle.astro'
-import Panel from '../ui/Panel.astro'
+
+const work = [
+  {
+    role: 'Developer · Teacher',
+    place: 'Reboot Academy',
+    dates: 'Dic 2023 – Dic 2024',
+    text: 'Desarrollo full-stack con Node.js, Vue 3, React y MongoDB; colaboración en una plataforma corporativa de formación con IA para la creación de cursos; APIs REST y GraphQL; docente de un bootcamp full-stack y mentoría a cientos de estudiantes.',
+    note: 'aquí también di clase',
+  },
+  {
+    role: 'Desarrollador WinDev · Becario',
+    place: 'Agencia Canteras',
+    dates: 'Jul 2022 – May 2023',
+    text: 'Prácticas de programación en WinDev: desarrollo y mantenimiento de aplicaciones de negocio, optimización de consultas de base de datos y migración de módulos de un código heredado en BASIC.',
+  },
+]
+
+const education = [
+  { role: 'Bootcamp Full-Stack y Mobile', place: 'Reboot Academy', dates: '2023' },
+  { role: 'CFGS Administración de Sistemas en Red', place: 'IES Siete Palmas', dates: 'Sep 2020 – Jun 2022' },
+]
 ---
 
-<section id="about">
-  <SectionTitle eyebrow="About // 02" title="Acerca de" />
-  <div class="about-grid reveal">
-    <Panel title="Perfil">
+<section id="about" class="lesson">
+  <SectionTitle title="Perfil" />
+
+  <div class="about">
+    <div class="about-intro">
       <p>
-        Desarrollador full-stack con experiencia en aplicaciones web con Vue 3, Node.js, GraphQL y Mongoose.
-        Tras completar un grado superior en Administración de Sistemas en Red y un bootcamp de desarrollo web,
-        trabajé más de un año como desarrollador full-stack, donde también ejercí de instructor y mentor de
-        cientos de estudiantes. Busco nuevos retos para seguir creciendo y contribuir a proyectos innovadores.
+        Desarrollador full-stack con experiencia en aplicaciones web con Vue 3, Node.js, GraphQL y Mongoose. Tras
+        completar un grado superior en Administración de Sistemas en Red y un bootcamp de desarrollo web, trabajé más de
+        un año como desarrollador full-stack, donde también ejercí de instructor y mentor de cientos de estudiantes.
       </p>
-    </Panel>
+      <p>Busco nuevos retos para seguir creciendo y contribuir a proyectos innovadores.</p>
+    </div>
 
-    <Panel title="Trayectoria">
-      <div class="about-entry">
-        <div class="about-entry-head">
-          <h4>Developer · Teacher</h4>
-          <span class="mono about-place">Reboot Academy</span>
-        </div>
-        <p class="mono about-dates">DICIEMBRE 2023 — DICIEMBRE 2024</p>
-        <p>
-          Desarrollo full-stack con Node.js, Vue 3, React y MongoDB; colaboración en una plataforma corporativa
-          de formación con IA para la creación de cursos; APIs REST y GraphQL; docente de un bootcamp full-stack
-          y mentoría a cientos de estudiantes.
-        </p>
-      </div>
-      <div class="about-entry">
-        <div class="about-entry-head">
-          <h4>Desarrollador WinDev · Becario</h4>
-          <span class="mono about-place">Agencia Canteras</span>
-        </div>
-        <p class="mono about-dates">JULIO 2022 — MAYO 2023</p>
-        <p>
-          Prácticas de programación en WinDev: desarrollo y mantenimiento de aplicaciones de negocio,
-          optimización de consultas de base de datos y migración de módulos de un código heredado en BASIC.
-        </p>
-      </div>
-    </Panel>
+    <div class="about-path">
+      <h3>Trayectoria</h3>
+      <ol class="timeline">
+        {work.map((item) => (
+          <li class="entry">
+            <h4>{item.role}</h4>
+            <p class="entry-ticket">
+              <span>{item.place}</span>
+              <span>{item.dates}</span>
+            </p>
+            <p class="entry-text">{item.text}</p>
+            {item.note && (
+              <p class="entry-note board-note" data-draw>
+                <svg viewBox="0 0 60 30" aria-hidden="true">
+                  <path class="ink-line" pathLength="1" d="M56 24 C 40 26, 18 22, 8 8" />
+                  <path class="ink-line" pathLength="1" d="M4 18 L 7 6 L 18 10" />
+                </svg>
+                {item.note}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
 
-    <Panel title="Formación">
-      <div class="about-entry">
-        <div class="about-entry-head">
-          <h4>Bootcamp Full-Stack y Mobile</h4>
-          <span class="mono about-place">Reboot Academy</span>
-        </div>
-        <p class="mono about-dates">2023</p>
-      </div>
-      <div class="about-entry">
-        <div class="about-entry-head">
-          <h4>CFGS Administración de Sistemas en Red</h4>
-          <span class="mono about-place">IES Siete Palmas</span>
-        </div>
-        <p class="mono about-dates">SEPTIEMBRE 2020 — JUNIO 2022</p>
-      </div>
-    </Panel>
+      <h3>Formación</h3>
+      <ol class="timeline timeline--green">
+        {education.map((item) => (
+          <li class="entry">
+            <h4>{item.role}</h4>
+            <p class="entry-ticket">
+              <span>{item.place}</span>
+              <span>{item.dates}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding: var(--space-lg) var(--space-md);
-    scroll-margin-top: 5.5rem;
-  }
-
-  .about-grid {
+  .about {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    column-gap: var(--space-md);
-    row-gap: calc(var(--space-md) + var(--space-xs));
-    max-width: 1650px;
-    margin: 0 auto;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--s5);
+    align-items: start;
   }
 
-  .about-grid > :global(.panel) {
-    transition: border-color 0.2s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  .about-intro {
+    display: grid;
+    gap: var(--s2);
+    max-width: 38rem;
+    font-size: 1.15rem;
   }
 
-  .about-grid > :global(.panel:nth-child(even)) {
-    transform: translateY(var(--space-xs));
+  .about-path h3 {
+    margin-bottom: var(--s2);
+    font-size: 1.75rem;
   }
 
-  .about-grid > :global(.panel:hover) {
-    border-color: var(--color-cyan);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px var(--color-cyan-dim);
+  .about-path h3:not(:first-child) {
+    margin-top: var(--s4);
   }
 
-  .about-grid > :global(.panel:nth-child(even):hover) {
-    transform: translateY(calc(var(--space-xs) - 4px));
+  .timeline {
+    margin: 0;
+    padding: 0 0 0 var(--s3);
+    list-style: none;
+    border-left: 3px solid var(--blue);
   }
 
-  .about-entry + .about-entry {
-    margin-top: var(--space-md);
+  .timeline--green {
+    border-left-color: var(--green);
   }
 
-  .about-entry-head {
+  .entry {
+    position: relative;
+  }
+
+  .entry + .entry {
+    margin-top: var(--s3);
+  }
+
+  .entry::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: calc(var(--s3) * -1 - 0.6rem);
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 2px 3px rgba(27, 29, 33, 0.3);
+  }
+
+  .timeline--green .entry::before {
+    background: var(--green);
+  }
+
+  .entry h4 {
+    font-family: var(--font-text);
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .entry-ticket {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-xs);
+    gap: 0 var(--s2);
+    margin-top: 0.15rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  .about-entry h4 {
-    color: var(--color-ice);
-    font-size: 1rem;
-    letter-spacing: 0.1em;
-    margin: 0;
+  .entry-ticket span:first-child {
+    font-weight: 600;
+    color: var(--ink);
   }
 
-  .about-place {
-    color: var(--color-cyan);
+  .entry-text {
+    max-width: 40rem;
+    margin-top: var(--s1);
   }
 
-  .about-dates {
-    color: var(--color-ink-dim);
-    opacity: 0.8;
-    margin: var(--space-xs) 0;
+  .entry-note {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin-top: var(--s1);
+    color: var(--green);
   }
 
-  .about-entry p {
-    margin: 0;
+  .entry-note svg {
+    width: 2.75rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .entry-note .ink-line {
+    stroke: var(--green);
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
   }
 </style>

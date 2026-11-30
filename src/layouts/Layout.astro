@@ -1,22 +1,23 @@
 ---
 import '../styles/global.css'
 import { site } from '../config/site'
-import SocialLinks from '../components/ui/SocialLinks.vue'
 
 interface Props {
   title?: string
   description?: string
 }
 
-const { title = site.title, description = `${site.title} - Portfolio Personal` } = Astro.props
+const {
+  title = `${site.title} · Desarrollador Full-Stack`,
+  description = `${site.title}, desarrollador full-stack${site.location ? ` en ${site.location}` : ''}. Vue, React, Node.js y sistemas.`,
+} = Astro.props
 
 const navItems = [
-  { href: '#hero', label: 'Home', index: '01' },
-  { href: '#about', label: 'About', index: '02' },
-  { href: '#services', label: 'Services', index: '03' },
-  { href: '#skills', label: 'Skills', index: '04' },
-  { href: '#portfolio', label: 'Portfolio', index: '05' },
-  { href: '#contact', label: 'Contact', index: '06' },
+  { href: '#about', label: 'Perfil' },
+  { href: '#services', label: 'Qué hago' },
+  { href: '#skills', label: 'Stack' },
+  { href: '#portfolio', label: 'Proyectos' },
+  { href: '#contact', label: 'Contacto' },
 ]
 ---
 
@@ -28,68 +29,66 @@ const navItems = [
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#c4c8cd" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Michroma&family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      if (!navigator.webdriver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-draw')
+      }
+    </script>
   </head>
   <body>
-    <div class="bubbles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-    </div>
+    <a class="skip" href="#main">Saltar al contenido</a>
 
-    <header class="nav clip-notch">
-      <a class="nav-brand" href="#hero">
-        <span class="nav-brand-mark hex"></span>
-        <span class="nav-brand-name">{site.title}</span>
-      </a>
-      <nav class="nav-menu" aria-label="Principal">
-        <ul class="nav-links">
+    <header class="rail">
+      <a class="rail-brand" href="#hero">{site.title}</a>
+      <nav class="rail-nav" aria-label="Principal">
+        <ul>
           {navItems.map((item) => (
             <li>
-              <a class="nav-link clip-notch" data-nav href={item.href}>
-                <span class="mono nav-index">{item.index}</span>
-                <span class="nav-diamond" aria-hidden="true"></span>
-                <span class="nav-label">{item.label}</span>
+              <a data-nav href={item.href}>
+                {item.label}
+                <svg class="nav-mark" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="ink-line" pathLength="1" d="M3 6 C 28 3, 62 8, 97 4" />
+                </svg>
               </a>
             </li>
           ))}
         </ul>
       </nav>
-      <div class="nav-clock mono" aria-hidden="true">
-        <svg class="nav-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
-        </svg>
-        {site.location || 'PORT ISLAND'}
-      </div>
     </header>
 
-    <main>
+    <main id="main" class="board">
       <slot />
     </main>
 
-    <footer class="footer">
-      <div class="footer-deco" aria-hidden="true">
-        <span class="footer-hex hex"></span>
-        <span class="footer-line"></span>
-        <span class="footer-hex footer-hex-sees hex"></span>
-      </div>
-      <SocialLinks client:load />
-      <p class="mono">
-        &copy;{new Date().getFullYear()} {site.title}
-        {site.location && <span class="footer-sep">/</span>}
-        {site.location && <span>{site.location}</span>}
+    <footer class="tray">
+      <svg class="tray-markers" viewBox="0 0 240 24" aria-hidden="true">
+        <g>
+          <rect x="4" y="7" width="58" height="12" rx="3" fill="#2a2d33" />
+          <rect x="62" y="8" width="14" height="10" rx="2" fill="var(--ink)" />
+        </g>
+        <g>
+          <rect x="88" y="7" width="58" height="12" rx="3" fill="#2a2d33" />
+          <rect x="146" y="8" width="14" height="10" rx="2" fill="var(--blue)" />
+        </g>
+        <g>
+          <rect x="172" y="7" width="50" height="12" rx="3" fill="#2a2d33" />
+          <rect x="222" y="8" width="14" height="10" rx="2" fill="var(--red)" />
+        </g>
+      </svg>
+      <p>
+        &copy; {new Date().getFullYear()} {site.title}
+        {site.location && <span> · {site.location}</span>}
       </p>
     </footer>
 
     <script>
-      const links = Array.from(document.querySelectorAll('[data-nav]'))
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav]'))
       const sections = links
-        .map((link) => document.getElementById(link.getAttribute('href')!.slice(1)))
+        .map((link) => document.querySelector<HTMLElement>(link.getAttribute('href')!))
         .filter((el): el is HTMLElement => el !== null)
 
       const navObserver = new IntersectionObserver(
@@ -99,6 +98,8 @@ const navItems = [
             links.forEach((link) => {
               const active = link.getAttribute('href') === `#${entry.target.id}`
               link.classList.toggle('is-active', active)
+              if (active) link.setAttribute('aria-current', 'location')
+              else link.removeAttribute('aria-current')
             })
           }
         },
@@ -106,261 +107,173 @@ const navItems = [
       )
       sections.forEach((section) => navObserver.observe(section))
 
-      const revealed = document.querySelectorAll('.reveal')
-      const revealObserver = new IntersectionObserver(
+      const drawObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-visible')
-              revealObserver.unobserve(entry.target)
-            }
+            if (!entry.isIntersecting) continue
+            entry.target.classList.add('is-drawn')
+            drawObserver.unobserve(entry.target)
           }
         },
-        { threshold: 0.12 },
+        { threshold: 0.35 },
       )
-      revealed.forEach((node) => revealObserver.observe(node))
+      document.querySelectorAll('[data-draw]').forEach((node) => drawObserver.observe(node))
     </script>
   </body>
 </html>
 
 <style>
-  .nav {
+  body {
+    padding-inline: var(--frame-w);
+    background:
+      linear-gradient(
+        90deg,
+        var(--frame-lo),
+        var(--frame-hi) 3px,
+        var(--frame) 9px,
+        var(--frame) calc(100% - 9px),
+        var(--frame-hi) calc(100% - 3px),
+        var(--frame-lo)
+      );
+  }
+
+  .skip {
+    position: absolute;
+    left: var(--s2);
+    top: -4rem;
+    z-index: 200;
+    padding: var(--s1) var(--s2);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .skip:focus {
+    top: var(--s1);
+  }
+
+  .rail {
     position: sticky;
     top: 0;
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
-    padding: 0.4rem var(--space-md);
-    background: linear-gradient(180deg, rgba(7, 11, 19, 0.96), rgba(10, 18, 32, 0.9));
-    border-bottom: 1px solid var(--color-border);
-    backdrop-filter: blur(10px);
+    gap: var(--s3);
+    height: var(--rail-h);
+    margin-inline: calc(var(--frame-w) * -1);
+    padding-inline: calc(var(--frame-w) + var(--s3));
+    background: linear-gradient(180deg, var(--frame-hi), var(--frame) 55%, #b3b8be);
+    border-bottom: 1px solid var(--frame-lo);
+    box-shadow: 0 6px 12px -8px rgba(27, 29, 33, 0.35);
   }
 
-  .nav::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-cyan), transparent 40%, var(--color-border) 70%, var(--color-sees));
-    opacity: 0.7;
-  }
-
-  .nav-brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--color-ink);
+  .rail-brand {
     flex-shrink: 0;
+    color: var(--ink);
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-decoration: none;
   }
 
-  .nav-brand-mark {
-    width: 16px;
-    height: 17px;
-    background: linear-gradient(135deg, var(--color-cyan), var(--color-ice));
-    box-shadow: 0 0 12px var(--color-cyan-dim);
+  .rail-nav {
+    min-width: 0;
   }
 
-  .nav-brand-name {
-    font-family: var(--font-logo);
-    font-size: 0.82rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .nav-menu {
-    flex: 1;
-  }
-
-  .nav-links {
+  .rail-nav ul {
     display: flex;
-    justify-content: flex-end;
-    gap: var(--space-sm);
-    list-style: none;
+    gap: var(--s3);
     margin: 0;
     padding: 0;
+    list-style: none;
   }
 
-  .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem var(--space-sm);
-    color: var(--color-ink-dim);
-    background: transparent;
-    border: 1px solid transparent;
-    text-transform: uppercase;
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: 0.12em;
+  .rail-nav a {
     position: relative;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .nav-diamond {
-    width: 5px;
-    height: 5px;
-    background: currentColor;
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-
-  .nav-index {
-    color: var(--color-cyan);
-  }
-
-  .nav-link:hover {
-    color: var(--color-ice);
-    background: var(--color-glass);
-    border-color: var(--color-border);
-    transform: translateY(-1px);
-  }
-
-  .nav-link.is-active {
-    color: var(--color-ice);
-    background: linear-gradient(120deg, var(--color-cyan-dim), var(--color-glass));
-    border-color: var(--color-cyan);
-    box-shadow: inset 2px 0 0 var(--color-cyan), 0 0 14px var(--color-cyan-dim);
-  }
-
-  .nav-link.is-active .nav-index {
-    color: var(--color-ice);
-  }
-
-  .nav-clock {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    color: var(--color-ink-dim);
+    display: block;
+    padding: var(--s1) 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
     white-space: nowrap;
-    font-size: 0.62rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
   }
 
-  .nav-pin {
-    width: 14px;
-    height: 14px;
-    color: var(--color-cyan);
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 6px var(--color-cyan-dim));
+  .rail-nav a:hover {
+    color: var(--blue);
   }
 
-  .footer {
-    position: relative;
-    padding: var(--space-lg) var(--space-md) var(--space-xl);
-    text-align: center;
-    border-top: 1px solid var(--color-border);
-    background: linear-gradient(180deg, transparent, rgba(73, 211, 242, 0.03));
-    overflow: hidden;
-  }
-
-  .footer::after {
-    content: '';
+  .nav-mark {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--color-cyan), var(--color-ink), var(--color-sees));
-    opacity: 0.5;
+    left: -2px;
+    right: -2px;
+    bottom: 2px;
+    width: calc(100% + 4px);
+    height: 8px;
+    overflow: visible;
   }
 
-  .footer-deco {
+  .nav-mark .ink-line {
+    stroke: var(--red);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.5s var(--ease-out);
+  }
+
+  .rail-nav a.is-active .ink-line {
+    stroke-dashoffset: 0;
+  }
+
+  .board {
+    position: relative;
+    background-color: var(--board);
+    box-shadow:
+      inset 0 0 0 1px var(--frame-lo),
+      inset 0 3px 8px rgba(27, 29, 33, 0.08);
+  }
+
+  .tray {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: var(--space-md);
-    margin-bottom: var(--space-sm);
+    gap: var(--s1);
+    margin-inline: calc(var(--frame-w) * -1);
+    padding: var(--s2) var(--s3) var(--s3);
+    background: linear-gradient(180deg, #a9aeb4, var(--frame) 30%, var(--frame-hi) 70%, var(--frame));
+    border-top: 1px solid var(--frame-lo);
+    box-shadow: inset 0 6px 10px -6px rgba(27, 29, 33, 0.4);
+    color: var(--ink-soft);
+    font-size: 0.9rem;
   }
 
-  .footer-hex {
-    width: 16px;
-    height: 17px;
-    background: linear-gradient(135deg, var(--color-cyan), var(--color-ice));
+  .tray-markers {
+    width: 200px;
+    height: auto;
   }
 
-  .footer-hex-sees {
-    background: linear-gradient(135deg, var(--color-sees), #ff8a8c);
-  }
-
-  .footer-line {
-    width: 120px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-border-hi), transparent);
-  }
-
-  .footer :global(.social-links) {
-    justify-content: center;
-  }
-
-  .footer p {
-    color: var(--color-ink-dim);
-    margin-top: var(--space-md);
-  }
-
-  .footer-sep {
-    margin: 0 0.5rem;
-    color: var(--color-cyan);
-  }
-
-  .bubbles {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .bubbles span {
-    position: absolute;
-    bottom: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, var(--color-ice), var(--color-cyan));
-    --bubble-opacity: 0.06;
-    --bubble-drift: 6px;
-    animation-name: bubbleRise;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-
-  .bubbles span:nth-child(1) { left: 6%; width: 14px; height: 14px; animation-duration: 16s; animation-delay: -1s; --bubble-drift: -8px; }
-  .bubbles span:nth-child(2) { left: 18%; width: 8px; height: 8px; animation-duration: 20s; animation-delay: -5s; --bubble-opacity: 0.04; }
-  .bubbles span:nth-child(3) { left: 32%; width: 20px; height: 20px; animation-duration: 18s; animation-delay: -3s; --bubble-drift: 10px; }
-  .bubbles span:nth-child(4) { left: 47%; width: 10px; height: 10px; animation-duration: 24s; animation-delay: -9s; --bubble-opacity: 0.05; --bubble-drift: -6px; }
-  .bubbles span:nth-child(5) { left: 60%; width: 16px; height: 16px; animation-duration: 20s; animation-delay: -6s; --bubble-drift: 8px; }
-  .bubbles span:nth-child(6) { left: 74%; width: 7px; height: 7px; animation-duration: 22s; animation-delay: -8s; --bubble-opacity: 0.04; }
-  .bubbles span:nth-child(7) { left: 86%; width: 12px; height: 12px; animation-duration: 17s; animation-delay: -4s; --bubble-drift: -10px; }
-  .bubbles span:nth-child(8) { left: 94%; width: 18px; height: 18px; animation-duration: 26s; animation-delay: -12s; --bubble-opacity: 0.07; --bubble-drift: 12px; }
-
-  main {
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (max-width: 900px) {
-    .nav-clock {
-      display: none;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .nav-brand-name {
+  @media (max-width: 720px) {
+    .rail-brand {
       display: none;
     }
 
-    .nav-links {
-      gap: var(--space-xs);
+    .rail {
+      padding-inline: calc(var(--frame-w) + var(--s2));
     }
 
-    .nav-link {
-      padding: 0.4rem 0.45rem;
+    .rail-nav {
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
-    .nav-label {
-      font-size: 0.7rem;
+    .rail-nav ul {
+      gap: 0.85rem;
+    }
+
+    .rail-nav a {
+      font-size: 0.875rem;
     }
   }
 </style>
