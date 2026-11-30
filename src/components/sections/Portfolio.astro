@@ -1,5 +1,6 @@
 ---
 import { projects } from '../../config/projects'
+import { site } from '../../config/site'
 import SectionTitle from '../ui/SectionTitle.astro'
 ---
 
@@ -9,17 +10,34 @@ import SectionTitle from '../ui/SectionTitle.astro'
   <ul class="notes">
     {projects.map((project) => (
       <li class="note">
-        {project.image && <img class="note-img" src={project.image} alt="" loading="lazy" />}
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        {project.url !== '#' && (
-          <a class="note-link" href={project.url} target="_blank" rel="noopener noreferrer">
-            Ver proyecto
-          </a>
+        {project.images && (
+          <div class:list={['note-shots', { 'note-shots--phone': project.phone }]}>
+            {project.images.map((img) => (
+              <a href={img.src} target="_blank" rel="noopener">
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </a>
+            ))}
+          </div>
         )}
+        <h3>{project.title}</h3>
+        <p class="note-kind">{project.kind}</p>
+        <p class="note-problem">{project.problem}</p>
+        <p>{project.solution}</p>
+        {project.contribution && <p>{project.contribution}</p>}
+        <ul class="note-stack" aria-label="Stack">
+          {project.stack.map((tech) => <li>{tech}</li>)}
+        </ul>
+        <p class="note-usage board-note">{project.usage}</p>
       </li>
     ))}
   </ul>
+
+  {site.email && (
+    <p class="notes-close board-note">
+      Te enseño cualquiera de estos proyectos en una entrevista:{' '}
+      <a href={`mailto:${site.email}`}>escríbeme</a>
+    </p>
+  )}
 </section>
 
 <style>
@@ -27,32 +45,29 @@ import SectionTitle from '../ui/SectionTitle.astro'
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s4) var(--s5);
+    align-items: start;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .note {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--s1);
-    padding: var(--s4) var(--s3) var(--s3);
+    padding: var(--s4) var(--s4) var(--s3);
     background:
       linear-gradient(180deg, rgba(0, 0, 0, 0.04), transparent 2.2rem),
       var(--note);
     border-radius: 2px;
     box-shadow: 0 1px 2px rgba(27, 29, 33, 0.1), 0 14px 18px -12px rgba(27, 29, 33, 0.35);
-    transform: rotate(-1.2deg);
+    transform: rotate(-0.8deg);
     transition: transform 0.35s var(--ease-out);
+    color: #2b2a25;
   }
 
   .note:nth-child(2n) {
-    transform: rotate(1deg);
-  }
-
-  .note:nth-child(3n) {
-    transform: rotate(-0.4deg);
+    transform: rotate(0.7deg);
   }
 
   .note:hover {
@@ -60,28 +75,98 @@ import SectionTitle from '../ui/SectionTitle.astro'
   }
 
   .note h3 {
-    font-size: 1.6rem;
+    font-size: 2rem;
+    color: var(--ink);
   }
 
-  .note p {
-    color: #2b2a25;
+  .note-kind {
+    margin-top: -0.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
   }
 
-  .note-img {
-    margin-bottom: var(--s1);
+  .note-problem {
+    margin-top: var(--s1);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .note-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s1);
+    margin-bottom: var(--s2);
+  }
+
+  .note-shots a:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .note-shots img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
     border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(27, 29, 33, 0.25);
+  }
+
+  .note-shots a:first-child img {
+    aspect-ratio: 1;
+  }
+
+  .note-shots--phone a:first-child {
+    grid-column: auto;
+  }
+
+  .note-shots--phone img,
+  .note-shots--phone a:first-child img {
+    aspect-ratio: 9 / 16;
+    border-radius: 6px;
+  }
+
+  .note-shots a:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .note-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--s2);
+    margin: var(--s1) 0 0;
+    padding: var(--s1) 0 0;
+    list-style: none;
+    border-top: 2px solid rgba(43, 42, 37, 0.25);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .note-usage {
+    margin-top: auto;
+    padding-top: var(--s2);
+    color: var(--blue);
+  }
+
+  .notes-close {
+    margin-top: var(--s4);
+    font-size: 1.35rem;
+  }
+
+  .notes-close a {
+    color: var(--red);
+    font-weight: 700;
   }
 
   @media (max-width: 720px) {
     .notes {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
 
-  .note-link {
-    align-self: flex-start;
-    margin-top: auto;
-    padding-top: var(--s1);
-    font-weight: 600;
+    .note {
+      padding: var(--s3);
+    }
   }
 </style>

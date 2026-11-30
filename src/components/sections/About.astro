@@ -6,14 +6,34 @@ const work = [
     role: 'Developer · Teacher',
     place: 'Reboot Academy',
     dates: 'Dic 2023 – Dic 2024',
-    text: 'Desarrollo full-stack con Node.js, Vue 3, React y MongoDB; colaboración en una plataforma corporativa de formación con IA para la creación de cursos; APIs REST y GraphQL; docente de un bootcamp full-stack y mentoría a cientos de estudiantes.',
+    text: 'Desarrollo full-stack con Node.js, Vue 3, React y MongoDB, y docencia en el bootcamp full-stack con mentoría a cientos de estudiantes.',
     note: 'aquí también di clase',
+    projects: [
+      {
+        title: 'Plataforma de formación corporativa',
+        text: 'Aplicación full-stack con Node.js, Vue 3, React y MongoDB para un programa de formación empresarial, con creación de cursos asistida por inteligencia artificial.',
+      },
+      {
+        title: 'APIs REST y GraphQL',
+        text: 'Diseño, creación y consumo de APIs para aplicaciones full-stack, con modelado avanzado de datos en MongoDB mediante Mongoose.',
+      },
+    ],
   },
   {
     role: 'Desarrollador WinDev · Becario',
     place: 'Agencia Canteras',
     dates: 'Jul 2022 – May 2023',
-    text: 'Prácticas de programación en WinDev: desarrollo y mantenimiento de aplicaciones de negocio, optimización de consultas de base de datos y migración de módulos de un código heredado en BASIC.',
+    text: 'Prácticas de programación en WinDev sobre aplicaciones de negocio.',
+    projects: [
+      {
+        title: 'Aplicaciones empresariales con WinDev',
+        text: 'Desarrollo y mantenimiento de aplicaciones de negocio, con optimización de consultas de base de datos para mejorar el rendimiento.',
+      },
+      {
+        title: 'Migración de código legacy (BASIC)',
+        text: 'Migración de módulos de un código heredado en BASIC, incorporando nuevas funcionalidades y mejoras de usabilidad.',
+      },
+    ],
   },
 ]
 
@@ -56,6 +76,16 @@ const education = [
                 {item.note}
               </p>
             )}
+            {item.projects && (
+              <ul class="entry-projects" aria-label={`Proyectos en ${item.place}`}>
+                {item.projects.map((project) => (
+                  <li>
+                    <h5>{project.title}</h5>
+                    <p>{project.text}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>
@@ -79,7 +109,7 @@ const education = [
 <style>
   .about {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
     gap: var(--s5);
     align-items: start;
   }
@@ -87,8 +117,8 @@ const education = [
   .about-intro {
     display: grid;
     gap: var(--s2);
-    max-width: 38rem;
-    font-size: 1.15rem;
+    max-width: 30rem;
+    font-size: 1.1rem;
   }
 
   .about-path h3 {
@@ -157,8 +187,33 @@ const education = [
   }
 
   .entry-text {
-    max-width: 40rem;
+    max-width: 52rem;
     margin-top: var(--s1);
+  }
+
+  .entry-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: var(--s2) var(--s4);
+    margin: var(--s2) 0 0;
+    padding: var(--s2) var(--s3);
+    list-style: none;
+    background: var(--paper);
+    border-radius: 3px;
+    box-shadow: var(--shadow-paper);
+  }
+
+  .entry-projects h5 {
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    line-height: 1.2;
+    color: var(--blue);
+  }
+
+  .entry-projects p {
+    color: var(--ink-soft);
+    font-size: 0.975rem;
   }
 
   .entry-note {
