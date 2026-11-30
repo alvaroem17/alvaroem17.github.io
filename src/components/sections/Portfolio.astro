@@ -88,7 +88,7 @@ import SectionTitle from '../ui/SectionTitle.astro'
   .note-problem {
     margin-top: var(--s1);
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     color: var(--ink);
   }
 
@@ -111,6 +111,7 @@ import SectionTitle from '../ui/SectionTitle.astro'
     object-position: top;
     border-radius: 2px;
     box-shadow: 0 1px 3px rgba(27, 29, 33, 0.25);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
   }
 
   .note-shots a:first-child img {
@@ -127,9 +128,9 @@ import SectionTitle from '../ui/SectionTitle.astro'
     border-radius: 6px;
   }
 
-  .note-shots a:focus-visible {
-    outline: 3px solid var(--red);
-    outline-offset: 2px;
+  .note-shots a:hover img {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -4px rgba(27, 29, 33, 0.4);
   }
 
   .note-stack {
