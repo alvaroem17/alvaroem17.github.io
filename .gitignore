@@ -26,4 +26,5 @@ pnpm-debug.log*
 # agent tooling
 .agents/
 .opencode/
+.claude/
 skills-lock.json
