@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: withastro/action@v6
+        with:
+          node-version: 22
+        env:
+          PUBLIC_SITE_TITLE: ${{ vars.PUBLIC_SITE_TITLE }}
+          PUBLIC_SITE_EMAIL: ${{ vars.PUBLIC_SITE_EMAIL }}
+          PUBLIC_SITE_LOCATION: ${{ vars.PUBLIC_SITE_LOCATION }}
+          PUBLIC_SOCIAL_INSTAGRAM: ${{ vars.PUBLIC_SOCIAL_INSTAGRAM }}
+          PUBLIC_SOCIAL_FACEBOOK: ${{ vars.PUBLIC_SOCIAL_FACEBOOK }}
+          PUBLIC_SOCIAL_LINKEDIN: ${{ vars.PUBLIC_SOCIAL_LINKEDIN }}
+          PUBLIC_SOCIAL_TWITTER: ${{ vars.PUBLIC_SOCIAL_TWITTER }}
+          PUBLIC_SOCIAL_GITHUB: ${{ vars.PUBLIC_SOCIAL_GITHUB }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
