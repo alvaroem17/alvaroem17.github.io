@@ -20,7 +20,7 @@ A full-stack developer who can also teach: he was a full-stack bootcamp instruct
 
 ## Operating Context
 
-- Single-page site, sections in order: Hero → About → Services → Skills → Portfolio → Contact.
+- Single-page site, sections in order: Hero → About → Services → Skills → Ai → Portfolio → Contact.
 - Visitors compare it against other candidates' portfolios and LinkedIn profiles.
 - Contact paths: email (`PUBLIC_SITE_EMAIL`) and LinkedIn (only active social network).
 

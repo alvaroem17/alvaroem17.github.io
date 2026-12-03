@@ -59,6 +59,7 @@ src/
       About.astro
       Services.astro
       Skills.astro
+      Ai.astro
       Portfolio.astro
       Contact.astro
     ui/                     # primitivas de diseño reutilizables
@@ -70,6 +71,7 @@ src/
     site.ts                 # datos del sitio (título, email, localización)
     services.ts             # datos de servicios
     skills.ts               # datos de habilidades
+    ai.ts                   # datos de la sección de desarrollo con IA
     projects.ts             # datos de proyectos del portfolio
   styles/
     global.css              # tokens del design system (colors, typography, spacing, keyframes)
@@ -124,7 +126,7 @@ legacy/                     # plantilla antigua (solo referencia, no tocar)
 
 ```
 .env → config/social.ts y config/site.ts → componentes (ui/SocialLinks, sections/*)
-index.astro → Layout.astro → secciones en orden (Hero → About → Services → Skills → Portfolio → Contact)
+index.astro → Layout.astro → secciones en orden (Hero → About → Services → Skills → Ai → Portfolio → Contact)
 Navegación por anclas (#about, #portfolio…) con scroll suave; scrollspy y reveal vía JS vanilla en Layout.
 Build: npm run build → dist/ (estático, sin JS por defecto salvo islands Vue).
 ```

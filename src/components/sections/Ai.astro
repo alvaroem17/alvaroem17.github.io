@@ -1,0 +1,78 @@
+---
+import { aiIntro, aiPractices } from '../../config/ai'
+import SectionTitle from '../ui/SectionTitle.astro'
+---
+
+<section id="ai" class="lesson">
+  <SectionTitle title="Desarrollo con IA" />
+
+  <div class="ai">
+    <p class="ai-intro">{aiIntro}</p>
+
+    <ul class="practices">
+      {aiPractices.map((practice) => (
+        <li>
+          <h3>{practice.title}</h3>
+          <p>{practice.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ai {
+    display: grid;
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+    gap: var(--s5);
+    align-items: start;
+  }
+
+  .ai-intro {
+    max-width: 30rem;
+    font-size: 1.15rem;
+  }
+
+  .practices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .practices li {
+    padding: var(--s3) 0;
+    border-top: 3px solid var(--ink);
+  }
+
+  .practices li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .practices h3 {
+    margin-bottom: var(--s1);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--blue);
+  }
+
+  .practices p {
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 900px) {
+    .ai {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .practices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

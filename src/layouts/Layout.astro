@@ -16,6 +16,7 @@ const navItems = [
   { href: '#about', label: 'Perfil' },
   { href: '#services', label: 'Qué hago' },
   { href: '#skills', label: 'Stack' },
+  { href: '#ai', label: 'IA' },
   { href: '#portfolio', label: 'Proyectos' },
   { href: '#contact', label: 'Contacto' },
 ]
@@ -274,6 +275,16 @@ const navItems = [
 
     .rail-nav a {
       font-size: 0.875rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .rail-nav ul {
+      gap: 0.5rem;
+    }
+
+    .rail-nav a {
+      font-size: 0.8125rem;
     }
   }
 </style>
